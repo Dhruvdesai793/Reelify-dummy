@@ -1,0 +1,49 @@
+/* src/components/pages/landingcomp/section0.css */
+
+/* Specific background for Section0 main container */
+.section0-bg {
+    background-image: url('../../assets/bg1.jpg');
+    background-color: rgba(255, 255, 255, 0.205);
+    background-size: cover; /* Ensure full coverage */
+    background-position: center; /* Center the image */
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* For parallax scrolling effect */
+}
+
+/* Frosted glass effect for the hero content box */
+.hero-content-box {
+    background: rgba(0, 0, 0, 0.3); /* Slightly darker background */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* Safari support */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.2); /* Enhanced shadow */
+}
+
+/* How It Works Section background and styling */
+.how-it-works-section {
+    background: linear-gradient(180deg, #1A1A1A 0%, #0A0A0A 100%); /* Subtle gradient */
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator */
+}
+
+/* Call to Action Section background and styling */
+.cta-section {
+    background: linear-gradient(180deg, #0A0A0A 0%, #1A1A1A 100%); /* Subtle gradient */
+    border-top: 1px solid rgba(255, 255, 255, 0.05); /* Subtle separator */
+}
+
+/* Container for section content to control max-width and centering */
+.section0-content-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px; /* Responsive padding */
+}
+
+/* Grid card specific styles (if any, otherwise Tailwind handles it) */
+.grid-card-item {
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.grid-card-item:hover {
+    transform: translateY(-5px); /* Lift on hover */
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3); /* More pronounced shadow */
+}

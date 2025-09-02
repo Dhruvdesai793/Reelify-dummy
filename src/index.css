@@ -1,0 +1,188 @@
+/* src/index.css */
+@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import './font.css';
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    /* Brutalist Base Tones */
+    --color-dark-grey: #1A1A1A;
+    --color-medium-grey: #2C2C2C;
+    --color-concrete-grey: #A0A0A0;
+    --color-light-grey: #EAEAEA;
+    --color-off-white: #F5F5F5;
+
+    /* Neon Accents */
+    --color-neon-blue: #00FFFF;
+    --color-neon-pink: #FF00FF;
+    --color-lime-green: #39FF14;
+
+    /* Funk Pop Accents */
+    --color-funk-orange: #FF9900;
+    --color-funk-yellow: #FFFF00;
+    --color-deep-purple: #8A2BE2;
+    --color-teal: #00CED1;
+
+    /* Fonts */
+    --font-family-heading: 'Mona Sans', sans-serif;
+    --font-family-body: 'Inter', sans-serif;
+}
+
+#features {
+    background-image: url('./assets/bg1.jpg');
+    background-color: rgba(255, 255, 255, 0.205);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+    height: 100vh;
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+@import 'tailwindcss';
+
+@layer base {
+    body {
+        font-family: var(--font-family-body);
+        background-color: var(--color-dark-grey);
+        color: var(--color-light-grey);
+        line-height: 1.6;
+        overflow-x: hidden;
+        margin: 0;
+        padding: 0;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-family-heading);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.05em;
+        color: var(--color-light-grey);
+    }
+
+    a {
+        text-decoration: none;
+        color: var(--color-neon-blue);
+        transition: color 0.15s ease-in-out;
+    }
+
+    a:hover {
+        color: var(--color-neon-pink);
+    }
+
+    *, *::before, *::after {
+        box-sizing: border-box;
+    }
+}
+
+@layer utilities {
+    .text-glow-neon-blue {
+        text-shadow: 0 0 15px var(--color-neon-blue);
+    }
+    .text-glow-neon-pink {
+        text-shadow: 0 0 15px var(--color-neon-pink);
+    }
+
+    .shadow-brutal-lg-neon-blue {
+        box-shadow: 12px 12px 0 var(--color-neon-blue);
+    }
+
+    .shadow-brutal-lg-neon-pink {
+        box-shadow: 12px 12px 0 var(--color-neon-pink);
+    }
+
+    .clip-brutal-trapezoid {
+        clip-path: polygon(10% 0%, 100% 0%, 90% 100%, 0% 100%);
+    }
+
+    .animate-fade-in-slide-up {
+        animation: fadeInSlideUp 0.6s ease-out forwards;
+    }
+}
+
+@keyframes fadeInSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideOutLeft {
+    from {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-50vw) scale(0.9);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50vw) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes scalePulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.section-base {
+    padding: 80px 20px;
+    max-width: 100vw;
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+}
+
+.contsec1 {
+    padding: 15px;
+}
+
+/* View Transitions API */
+::view-transition-group(page-content) {
+    animation-duration: 0.5s;
+    animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(page-content) {
+    animation: slideOutLeft 0.5s ease-in-out forwards;
+}
+
+::view-transition-new(page-content) {
+    animation: slideInRight 0.5s ease-in-out forwards;
+}
+
+::view-transition-group(card) {
+    animation-duration: 0.6s;
+    animation-timing-function: ease-in-out;
+}
+
+::view-transition-old(card) {
+    animation: slideOutLeft 0.6s ease-in-out forwards;
+}
+
+::view-transition-new(card) {
+    animation: slideInRight 0.6s ease-in-out forwards;
+}

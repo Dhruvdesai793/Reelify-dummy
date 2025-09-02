@@ -1,0 +1,125 @@
+/* src/common.css */
+
+/* Neobrutalist Button Styling (Brutalist & Squishy Interactivity) */
+.neobrutalist-button {
+    /* Basic button container properties */
+    display: inline-flex; /* Use flexbox to contain and center the span */
+    align-items: center;
+    justify-content: center;
+    
+    /* REMOVED: padding here. It moves to .button-content */
+    font-size: 1.125rem; /* text-lg equivalent */
+    font-weight: 700; /* font-bold equivalent */
+    
+    /* Core Brutalist Colors & Borders */
+    color: var(--color-dark-grey); /* Text color set here */
+    background-color: var(--color-funk-orange);
+    border: 4px solid var(--color-funk-orange); /* Strong border */
+    border-radius: 0; /* rounded-none equivalent: Sharp corners! */
+    
+    /* Squishy & Dynamic Transitions */
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), /* Squishy ease for transforms */
+                background-color 0.2s ease-out,
+                box-shadow 0.2s ease-out,
+                border-color 0.2s ease-out,
+                color 0.2s ease-out; /* Add color transition for text change */
+    transform: translateZ(0); /* Ensure GPU-accelerated transforms */
+    
+    position: relative; /* Establish stacking context for ::after */
+    z-index: 0; /* Base z-index for the button element itself */
+    cursor: pointer;
+    outline: none; /* Remove default outline */
+    
+    /* Default Aggressive Shadow (if desired, not glowing yet) */
+    box-shadow: 6px 6px 0px var(--color-neon-pink);
+
+    /* Important: Ensure the button has its own dimensions *not* from padding */
+    min-width: 100px; /* Example: ensure it's not too small if content is tiny */
+    min-height: 50px; /* Example: ensure it's not too short */
+}
+
+/* NEW: Style for the content wrapper inside the button */
+.neobrutalist-button .button-content {
+    position: relative; /* Establish stacking context for text/content */
+    z-index: 1; /* Ensure content is always above ::after */
+    
+    /* Apply padding here to control the visible area of the content */
+    padding: 1rem 2.5rem; /* px-10 py-4 equivalent */
+    
+    /* Ensure content fills the button space for consistent clicks */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+}
+
+/* --- Brutalist Offset Border (::after pseudo-element) --- */
+.neobrutalist-button::after {
+    content: '';
+    position: absolute;
+    top: 8px; /* Initial offset from button */
+    left: 8px; /* Initial offset from button */
+    width: 100%;
+    height: 100%;
+    background: transparent; /* No background, just the border */
+    border: 4px solid var(--color-neon-blue); /* Aggressive blue outline */
+    z-index: 0; /* Placed at the same stacking level as the button's base, but *below* .button-content */
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), /* Squishy ease */
+                top 0.2s ease-out,
+                left 0.2s ease-out,
+                border-color 0.2s ease-out; /* Add border-color transition */
+}
+
+/* --- Hover State: Lift, Expand, Strong Glow --- */
+.neobrutalist-button:hover {
+    transform: translateY(-8px) scale(1.06); /* Lift more, expand more */
+    background-color: var(--color-funk-yellow); /* Change background */
+    border-color: var(--color-funk-yellow); /* Match border color */
+    box-shadow: 0 0 25px var(--color-lime-green), /* Strong, different neon glow */
+                8px 8px 0px var(--color-neon-blue); /* Enhanced offset shadow */
+}
+
+/* --- Hover State for Pseudo-element: Detachment --- */
+.neobrutalist-button:hover::after {
+    transform: translate(-4px, -4px); /* Pseudo-element moves opposite to button */
+    top: 12px; /* Adjust its position relative to button's new spot */
+    left: 12px;
+}
+
+
+/* --- Active (Pressed) State: Squish, Deform, Inner Shadow --- */
+.neobrutalist-button:active {
+    transform: translateY(2px) scaleY(0.9) scaleX(1.05); /* Squash down, widen slightly */
+    background-color: var(--color-medium-grey); /* Snaps to a darker color */
+    color: var(--color-off-white); /* Text color changes for contrast */
+    border-color: var(--color-medium-grey); /* Match border */
+    box-shadow: inset 0 0 10px var(--color-dark-grey), /* Strong inner shadow */
+                0 0 0 0 transparent; /* Remove outer shadows/glows */
+    transition: transform 0.1s ease-out, /* Faster snap-in for active */
+                background-color 0.1s ease-out,
+                box-shadow 0.1s ease-out,
+                border-color 0.1s ease-out,
+                color 0.1s ease-out; /* Add color transition for text change */
+}
+
+/* --- Active State for Pseudo-element: Snap back/overlap --- */
+.neobrutalist-button:active::after {
+    transform: translate(0, 0); /* Pseudo-element snaps back */
+    top: 6px; /* Slightly closer for a "compressed" look */
+    left: 6px;
+    border-color: var(--color-neon-pink); /* Change border color on press */
+}
+
+
+/* --- Focus-Visible State (Accessibility) --- */
+.neobrutalist-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px var(--color-neon-blue),
+                0 0 0 6px var(--color-dark-grey); /* Larger, more aggressive focus ring */
+}
+
+/* For animation delays (applied via inline style prop) */
+.neobrutalist-button.animate-fade-in-slide-up {
+    animation: fadeInSlideUp 0.6s forwards; /* Re-use global animation keyframes */
+}
